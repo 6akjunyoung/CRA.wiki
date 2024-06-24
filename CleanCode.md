@@ -9,14 +9,11 @@ cpp
 
 
 <공식 명칭>
-
-필드: data member
-
-함수: member function
+- 필드: data member
+- 함수: member function
 
 
 <통상적인 Class와 Struct의 주 목적>
+- Data 중심 객체  : Struct
+- Action 중식 객체: Class
 
-Data 중심 객체  : Struct
-
-Action 중식 객체: Class
