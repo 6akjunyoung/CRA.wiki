@@ -17,3 +17,6 @@ cpp
 - Data 중심 객체  : Struct
 - Action 중식 객체: Class
 
+<book>
+- Clean code: 특정 부분에서 디테일
+- 리팩토링: 클린코드 적용
