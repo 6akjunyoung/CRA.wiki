@@ -23,3 +23,10 @@ cpp
 <book>
 - Clean code: 특정 부분에서 디테일
 - 리팩토링: 클린코드 적용
+
+<>
+- 라이브러리 사용. 모두 같기 때문에 유지보수가 좋다
+
+<UnitTest>
+- xUnit: c언어 가능. 
+- cpp -> Google Test. (라이브러리 설치가 어렵기 때문에 요새 vcpkg MSFT에서 밀고 있음.)
