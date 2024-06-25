@@ -42,7 +42,8 @@ cpp
 <override>
 - virtual에는 override 쓸 수 있지만, 아닌거에는 쓸수없다.
 
-<depends on>
+
+<depends_on>
 - ..>: dependency. 약함. 함수 안에서 끝나는 경우. stack, factory return, param
 - *->: has a (1. associate / 2. aggrigation / 3. composition) (1. 포인터, 2. 포인터 배열, 3. object 직접)
 - -|>: 가장 강함
