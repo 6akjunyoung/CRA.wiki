@@ -31,3 +31,8 @@ cpp
 - xUnit: c언어 가능. 
 - cpp -> Google Test. (라이브러리 설치가 어렵기 때문에 요새 vcpkg MSFT에서 밀고 있음.)
 - Testframework도 유지보수 해야한다! (Helper method: 중복을 제거하는 method)
+
+<가드절>
+- invalid check
+- precondition check code
+
