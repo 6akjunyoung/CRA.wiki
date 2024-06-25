@@ -36,3 +36,9 @@ cpp
 - invalid check
 - precondition check code
 
+<파라미터>
+- const + &
+
+<override>
+- virtual에는 override 쓸 수 있지만, 아닌거에는 쓸수없다.
+
