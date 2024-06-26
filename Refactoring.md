@@ -2,4 +2,5 @@
 ## Reference
 
 - https://refactoring.com/catalog/
-- https://refactoring.guru
+- https://refactoring.guru/refactoring/catalog
+
