@@ -57,7 +57,7 @@ g++ -std=c++11 -I /usr/local/include -L /usr/local/lib sample_test.cpp -lgtest -
 
 ## OpenCppCoverage
 - https://github.com/OpenCppCoverage/OpenCppCoverage/releases
-- GTest 실행 후 아래와 같이 솔루션 Powershell에서 입력
+- GTest 프로젝트 빌드 후 아래와 같이 솔루션 Powershell에서 입력 (프로젝트에서 include한 cpp파일만 나옴. header file은 coverage 포함 안됨)
 ```
 OpenCppCoverage.exe --sources C:*.cpp --export_type=html:coverage -- .\x64\Debug\Sample-Test1.exe
 ```
