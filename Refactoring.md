@@ -65,4 +65,14 @@ OpenCppCoverage.exe --sources C:*.cpp --export_type=html:coverage -- .\x64\Debug
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/b0da4953-1413-49b9-a444-94ad43e5c71c)
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/6dada0fa-e300-40a8-b41b-986d4d72c5ee)
 
+## 정리
+- Day1: 리팩토링 개념 계산 KATA
+- Day2: ALU + WheelOfFortune + GildedRose if
+- Day3: Martin Fowler. Video Rental
+- Day4: Design pattern + Trivia KATA +
 
+## 예고 (TDD)
+- Day1: 리뷰 + TDD 개요
+- Day2: TDD 응용
+- Day3: Mocking gMock Library + Mocking TDD
+- Day4: 팀프로젝트
