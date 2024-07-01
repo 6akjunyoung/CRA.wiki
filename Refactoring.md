@@ -11,6 +11,18 @@
 - 성능 문제는 20/100 정도밖에,,
 - trade-off 관계 생각보다 많지 않을지도
 
+# Pattern (GoF) 
+* Factory Method
+* Builder
+* Singleton
+- 생성자 뿐만 아니라 복사, 대입 연산자 막아줘야된다.
+```
+private:
+    Singleton() {}
+    Singleton& operator=(const Singleton& other) = delete;
+    Singleton(const Singleton& other) = delete;
+```
+
 ## Gtest
 언어별 가장 인기있는 Unit Test Framwork
 - C++ : Google Test (xUnit 기반)
@@ -64,6 +76,8 @@ OpenCppCoverage.exe --sources C:*.cpp --export_type=html:coverage -- .\x64\Debug
 
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/b0da4953-1413-49b9-a444-94ad43e5c71c)
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/6dada0fa-e300-40a8-b41b-986d4d72c5ee)
+
+
 
 ## 정리
 - Day1: 리팩토링 개념 계산 KATA
