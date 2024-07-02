@@ -53,3 +53,7 @@ Please read the [contribution guidelines](https://github.com/opencv/opencv/wiki/
 1. 엔터 두 번 혹은 <br/>
 2. br 사용하기
 
+---
+image
+![image](https://github.com/6akjunyoung/CRA/assets/65815603/56bf76c7-4e98-44ed-98ed-b0e30dc25512)
+
