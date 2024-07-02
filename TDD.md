@@ -5,6 +5,7 @@ git config --global user.name xxx
 git config --global user.email "xxx@gmail.com"
 git config --global --replace-all user.email "xxx@gmail.com" //<<< 오류날 때
 git config --global user.name
+git config --global http.sslverify false                     //<<< SSL 막혀있을 때
 ```
 
 2. 간단 용어
