@@ -10,8 +10,9 @@ git config --global user.name
 ```
 git add .
 git commit -m 'message'
-git status       //<< untracked file: 아직 관리 안하고 있음
-git log --online //<< 한 줄로 나옴
+git commit -am 'message'  //<<< add + commit
+git status                //<<< untracked file: 아직 관리 안하고 있음
+git log --online          //<<< 한 줄로 나옴
 ```
 
 
