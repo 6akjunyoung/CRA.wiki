@@ -30,3 +30,10 @@ git log --online          //<<< 한 줄로 나옴
 # Visual studio
 1. terminal을 git bash로 바꾸기 (ctrl + `)
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/31b9be71-98de-4f08-b34e-7f339a86b1b2)
+
+2. 한글 이슈
+![image](https://github.com/6akjunyoung/CRA/assets/65815603/6c6e0278-0293-41d1-9b34-89ec1cdfbcae)
+
+3. gitignore for visual studio
+* https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
+
