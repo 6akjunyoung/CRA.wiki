@@ -20,6 +20,12 @@ git log --online          //<<< 한 줄로 나옴
 - https://meetup.nhncloud.com/posts/39
 
 # Source tree
-1. bitbucket X
-2. mercurial X
+1. 설치
+* bitbucket X
+* mercurial X
+2. token 추가
+* `<username>:<token>@` 을 추가 -> `https://<username>:<token>@github.com/joo0-hong/Ateam-00000.git`
 
+# Visual studio
+1. terminal을 git bash로 바꾸기
+![image](https://github.com/6akjunyoung/CRA/assets/65815603/31b9be71-98de-4f08-b34e-7f339a86b1b2)
