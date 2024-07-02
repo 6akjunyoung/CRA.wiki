@@ -28,5 +28,5 @@ git log --online          //<<< 한 줄로 나옴
 * token 받는 곳: https://github.com/settings/tokens
 
 # Visual studio
-1. terminal을 git bash로 바꾸기
+1. terminal을 git bash로 바꾸기 (ctrl + `)
 ![image](https://github.com/6akjunyoung/CRA/assets/65815603/31b9be71-98de-4f08-b34e-7f339a86b1b2)
