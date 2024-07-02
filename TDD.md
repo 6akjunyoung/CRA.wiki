@@ -24,7 +24,7 @@ git log --online          //<<< 한 줄로 나옴
 * bitbucket X
 * mercurial X
 2. token 추가
-* `<username>:<token>@` 을 추가 -> `https://<username>:<token>@github.com/joo0-hong/Ateam-00000.git`
+* `<username>:<token>@` 을 추가 -> `https://<username>:<token>@github.com/xxxx/xxxx.git`
 
 # Visual studio
 1. terminal을 git bash로 바꾸기
