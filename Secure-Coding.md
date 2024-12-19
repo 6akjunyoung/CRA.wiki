@@ -15,9 +15,100 @@
 # Tips
 ## Preprocessor
 ### PRE-01. 매크로에서는 매개 변수에 괄호를 사용하라
+* <details>
+      <summary>예시</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define SQR(x) x * x
+  // #define SQR(x) (x) * (x)
+  int main() {
+     int result = SQR(1 + 2);     // 1 + 2 * 1 + 2
+     printf("result = %d\n", result);
+     return 0;
+  }
+  ```
+  </details>
+
 ### PRE-02. 매크로로 치환될 영역은 반드시 괄호로 둘러싸야 한다
+* <details>
+      <summary>예시 1</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define DBL(x) (x) + (x)
+  // #define DBL(x) ((x) + (x))
+  int main() {
+     int result = DBL(2) * DBL(2);
+     printf("result = %d\n", result);
+     return 0;
+  }
+  ```
+  </details>
+* <details>
+      <summary>예시 2</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define INFO -1
+  #define WARN -2
+  #define ERR -3
+  // #define INFO (-1)
+  // #define WARN (-2)
+  // #define ERR (-3)
+  void log_print(int level, const char *msg) {
+     if (level INFO)
+         printf(" [INFO] %s\n", msg);
+     else if (level == WARN)
+         printf("[WARNING] %s\n", msg);
+     else if (level == ERR)
+         printf(" [ERROR] %s\n", msg);
+  }
+  ```
+  </details>
 ### PRE-03. 함수형의 매크로보다는 인라인이나 정적 함수를 사용하라
+* <details>
+      <summary>예시</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define SQR(x) ((x) * (x))
+  /*
+  inline int SQR(int x) {
+     return x * x;
+  }
+  */
+  int main() {
+     int i = 2;
+     printf("%d\n", SQR(++i));
+     return 0;
+  }
+  ```
+  </details>
+
 ### PRE-04. 타입 인코딩 시 매크로 정의 대신 타입 정의를 사용하라
+* <details>
+      <summary>예시</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define cstring char *
+ // typedef char * cstring;
+
+  int main() {
+     cstring name, tel;
+     name = "honggildong";
+     tel = "010-000-0000";
+     printf("name: %s, tel: %s\n", name, tel);
+     return 0;
+  }
+  ```
+  </details>
 ### PRE-05. 토큰들을 연결하거나 문자열 변환을 할 때 매크로 치환을 고려하라
 ### PRE-06. 헤더 파일에 항상 인클루드 가드를 둬라
 ### PRE-07. 복수 구문 매크로를 do-while 루프로 감싸라
@@ -119,5 +210,4 @@
   ```
   </details>
 
-### DCL-06. 가변 인자를 가진 함수에서는 함수 작성자와 함수 사용자
-간의 약속이 지켜져야 한다.
+### DCL-06. 가변 인자를 가진 함수에서는 함수 작성자와 함수 사용자 간의 약속이 지켜져야 한다.
