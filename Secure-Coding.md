@@ -52,3 +52,48 @@
   </details>
 
 ### DCL-04. 프로그램 로직 상의 고정적인 값을 나타낼 때는 의미 있는 심볼릭 상수를 사용하라
+* <details>
+      <summary>예시 1</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  enum { RED, GREEN, BLUE };
+  void draw_color(int color) {
+     switch (color) {
+     case RED: /* ... */ break;
+     case GREEN: /* ... */ break;
+     case BLUE: /* ... */ break;
+     }
+  }
+  ```
+  </details>
+* <details>
+      <summary>예시 2</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  enum { BUFF_SIZE = 16 };
+  int main() {
+     char buff[BUFF_SIZE];
+     fgets(buff, BUFF_SIZE, stdin);
+     printf("%s\n", buff);
+   return 0;
+  }
+  ```
+  </details>
+* <details>
+      <summary>예시 2에서 생길만한 궁금증</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  Q. 왜 const가 아닌 enum을 사용할까?
+  A. (ChatGPT) 
+  과거의 제한 극복: C++98/03에서 const int는 반드시 컴파일타임 상수가 아니었으므로, 배열 크기 정의에 사용할 수 없던 문제를 해결하기 위해 enum이 사용되었습니다.
+  현대적인 C++에서는 아래와 같이 constexpr을 사용하는 것이 권장됩니다.
+  ```
+  constexpr int ArraySize = 10;
+  int arr[ArraySize]; // OK, 컴파일타임 상수로 사용 가능
+  ```
+  </details>
+
+###DCL-05. 함수 선언 시 적절한 타입 정보를 포함시켜라
