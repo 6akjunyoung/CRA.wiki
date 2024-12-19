@@ -8,8 +8,9 @@
   * 보안 취약점의 92%는 네트워크가 아닌 애플리케이션에서 발견 - NIST
   * 릴리즈 이후 오류 수정은 약 $30,000 의 비용 소요, 하지만 개발 중 오류 수정은 약 $5,000 면 충분 - NIST
   * 릴리즈 이후 오류를 수정하고자 할 경우 설계 단계보다 비용 100 배 증가 - IBM 
-* 사용성, 확장성, 가독성을 위한 코드들이 의도치 않게 오류를 야기한다.
-  * #define, typedef
+![image](https://github.com/user-attachments/assets/e913a82b-9b22-4c4b-b6a3-c1e7593060dd)
+_1) 출처: NIST(National Institute of Standards and Technology)_
 
 # Tips
-## do~while 구문을 사용하자
+## 매크로 사용 시 do~while 구문을 사용하자
+
