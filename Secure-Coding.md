@@ -134,7 +134,88 @@
   </details>
 
 ### PRE-06. 헤더 파일에 항상 인클루드 가드를 둬라
+* <details>
+      <summary>예시</summary>
+
+  ```
+  #ifndef _MATH_H_
+  #define _MATH_H_
+  ~~~
+  #endif
+
+  /* 이제는 pragma once */
+  #pragma once
+  ```
+  </details>
+
 ### PRE-07. 복수 구문 매크로를 do-while 루프로 감싸라
+* <details>
+      <summary>예시 1 (semicolon)</summary>
+
+  ```
+  #include <stdio.h>
+  #define SWAP(x, y) \
+      int tmp = x; \
+      x = y; \
+      y = tmp;
+  int main() {
+     int x, y;
+     int tmp;
+     scanf("%d%d", &x, &y);
+     if (x != y)
+         SWAP(x, y);
+     printf("x = %d, y = %d\n", x, y);
+     return 0;
+  }
+  </details>
+
+* <details>
+      <summary>예시 2 (중괄호)</summary>
+
+  ```
+  #include <stdio.h>
+  #define SWAP(x, y) \
+       { int tmp = x; \
+       x = y; \
+       y = tmp; }
+
+  int main() {
+  int x, y;
+  int tmp;
+  scanf("%d%d", &x, &y);
+  if (x != y)
+      SWAP(x, y);
+  else
+      printf("same\n");
+  printf("x = %d, y = %d\n", x, y);
+      return 0;
+  }
+  ```
+  </details>
+
+* <details>
+      <summary>예시 3 (문제 없음)</summary>
+
+  ```
+  #include <stdio.h>
+  #define SWAP(x, y) \
+      do { \
+          int tmp = x; \
+          x = y; \
+          y = tmp; \
+      } while (0)
+  int main() {
+  int x, y;
+  scanf("%d%d", &x, &y);
+  if (x != y)
+      SWAP(x, y);
+  else
+      printf("same\n");
+      printf("x = %d, y = %d\n", x, y);
+      return 0;
+  }
+  ```
+  </details>
 
 ## Declaration
 ### DCL-01. 변하지 않는 객체는 const로 보장해둬라
@@ -234,3 +315,5 @@
   </details>
 
 ### DCL-06. 가변 인자를 가진 함수에서는 함수 작성자와 함수 사용자 간의 약속이 지켜져야 한다.
+### DCL-07. 함수의 의해 바뀌지 않을 값에 대한 포인터를 함수의 매개 변수로 사용할 때는 const로 정의하라.
+### DCL-08. 객체를 선언할 때 적절한 지속공간을 지정하라.
