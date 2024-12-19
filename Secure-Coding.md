@@ -98,7 +98,7 @@
   ```
   #include <stdio.h>
   #define cstring char *
- // typedef char * cstring;
+  // typedef char * cstring;
 
   int main() {
      cstring name, tel;
@@ -109,6 +109,7 @@
   }
   ```
   </details>
+
 ### PRE-05. 토큰들을 연결하거나 문자열 변환을 할 때 매크로 치환을 고려하라
 ### PRE-06. 헤더 파일에 항상 인클루드 가드를 둬라
 ### PRE-07. 복수 구문 매크로를 do-while 루프로 감싸라
