@@ -27,21 +27,28 @@
 ### DCL-02. 내부 스코프에서 변수 이름을 재사용하지 마라
 ### DCL-03. 상수 수식의 값을 테스트할 때는 정적 어썰션(static assertion) 을 사용해라
 * assert는 runtime 중 발생하게되는 error이므로 Release에 포함되어서는 안된다.
-```
-#define JOIN_AGAIN(x, y) x##y
-#define JOIN(x, y) JOIN_AGAIN(x, y)
-#define static_assert(e) \
- typedef char JOIN(assertion_failed_at_line, __LINE__) [(e) ? 1 : -1]
+* <details>
+      <summary>static_assert 만들기</summary>
 
-struct Packet {
- char cmd;
- int len;
-};
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #define JOIN_AGAIN(x, y) x##y
+  #define JOIN(x, y) JOIN_AGAIN(x, y)
+  #define static_assert(e) \
+     typedef char JOIN(assertion_failed_at_line, __LINE__) [(e) ? 1 : -1]
 
-int main() {
- static_assert(sizeof(Packet) == 3);
- Packet data;
- // ...
- return 0;
-}
-```
+  struct Packet {
+     char cmd;
+     int len;
+  };
+
+  int main() {
+     static_assert(sizeof(Packet) == 3);
+     Packet data;
+     // ...
+     return 0;
+  }
+  ```
+  </details>
+
+### DCL-04. 프로그램 로직 상의 고정적인 값을 나타낼 때는 의미 있는 심볼릭 상수를 사용하라
