@@ -24,6 +24,7 @@
 
 ## Declaration Tips
 ### DCL-01. 변하지 않는 객체는 const로 보장해둬라
+* const 위치에 따라 다르게 의미를 가지게 되니 잘 숙지해서 사용할 것
 ### DCL-02. 내부 스코프에서 변수 이름을 재사용하지 마라
 ### DCL-03. 상수 수식의 값을 테스트할 때는 정적 어썰션(static assertion) 을 사용해라
 * assert는 runtime 중 발생하게되는 error이므로 Release에 포함되어서는 안된다.
@@ -97,5 +98,26 @@
   int arr[ArraySize]; // OK, 컴파일타임 상수로 사용 가능
   ```
   </details>
+* sizeof를 애용해라
 
 ### DCL-05. 함수 선언 시 적절한 타입 정보를 포함시켜라
+* C에서는 아래 코드도 쓰레기 값을 갖고 실행이 된다. 워닝만 나옴.
+* <details>
+      <summary>위험 코드</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  int main() {
+     func(1, 2);
+     return 0;
+  }
+  int func(int a, int b, int c) {
+     printf("func(%d, %d, %d)\n", a, b, c);
+     return 0;
+  }
+  ```
+  </details>
+
+### DCL-06. 가변 인자를 가진 함수에서는 함수 작성자와 함수 사용자
+간의 약속이 지켜져야 한다.
