@@ -38,7 +38,7 @@
   <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
   ```
   #include <stdio.h>
-  #define DBL(x) (x) + (x)
+  #define DBL(x) (x) + (x)   // 우선순위가 바뀌는 일을 방지
   // #define DBL(x) ((x) + (x))
   int main() {
      int result = DBL(2) * DBL(2);
@@ -60,7 +60,7 @@
   // #define WARN (-2)
   // #define ERR (-3)
   void log_print(int level, const char *msg) {
-     if (level INFO)
+     if (level INFO)       // 컴파일 에러로 잡을 수 있다.
          printf(" [INFO] %s\n", msg);
      else if (level == WARN)
          printf("[WARNING] %s\n", msg);
@@ -76,7 +76,7 @@
   <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
   ```
   #include <stdio.h>
-  #define SQR(x) ((x) * (x))
+  #define SQR(x) ((x) * (x))    // 사용된 인자에 대한 증가, 감소, 메모리 변수 접근 등은 부수 효과
   /*
   inline int SQR(int x) {
      return x * x;
@@ -97,7 +97,7 @@
   <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
   ```
   #include <stdio.h>
-  #define cstring char *
+  #define cstring char *  // 스코프(scope) 규칙이 적용 안된다.
   // typedef char * cstring;
 
   int main() {
@@ -111,10 +111,32 @@
   </details>
 
 ### PRE-05. 토큰들을 연결하거나 문자열 변환을 할 때 매크로 치환을 고려하라
+* ##: 매크로가 치환되는 과정에서 두 개의 토큰을 하나로 병합(concatencation)
+* #: #연산자 다음에 있는 토큰을 문자열화
+* <details>
+      <summary>예시</summary>
+
+  <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
+  ```
+  #include <stdio.h>
+  #define TOSTR(x) #x // __LINE__ 이 그대로 출력된다.
+  /*
+  #define _TOSTR(x) #x
+  #define TOSTR(x) _TOSTR(x)
+  */
+
+  #define LOG(msg) printf("["__FILE__"("TOSTR(__LINE__)")] "msg)
+    int main() {
+    LOG("hello, world");
+    return 0;
+  }
+  ```
+  </details>
+
 ### PRE-06. 헤더 파일에 항상 인클루드 가드를 둬라
 ### PRE-07. 복수 구문 매크로를 do-while 루프로 감싸라
 
-## Declaration Tips
+## Declaration
 ### DCL-01. 변하지 않는 객체는 const로 보장해둬라
 * const 위치에 따라 다르게 의미를 가지게 되니 잘 숙지해서 사용할 것
 ### DCL-02. 내부 스코프에서 변수 이름을 재사용하지 마라
